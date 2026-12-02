@@ -1,0 +1,23 @@
+{
+  "name": "activation-poc",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@activation-poc/contracts && npm run build --workspace=@activation-poc/kafka-toolkit && npm run build --workspaces",
+    "start:dev": "npm run start:dev --workspaces",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "db:init": "docker compose exec mongo mongosh --eval \"rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'mongo:27017'}]})\""
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
